@@ -11,7 +11,7 @@ body:has(.dgb) { background: #03101c; }
 .dgb-h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.06; }
 .dgb-sec { padding: clamp(70px, 9vw, 120px) 0; }
 .dgb-hero { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 90px); }
-.dgb-hero__bg { position: absolute; inset: -60px; background: url("../img/cover-hiking-900.jpg") center / cover; filter: blur(40px) saturate(.75) brightness(.4); transform: scale(1.08); }
+.dgb-hero__bg { position: absolute; inset: -60px; background: url("../img/cover-hiking-900.jpg?v=2") center / cover; filter: blur(40px) saturate(.75) brightness(.4); transform: scale(1.08); }
 .dgb-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,16,28,.35), rgba(3,16,28,.82) 55%, rgba(3,16,28,.92)), linear-gradient(0deg, var(--night), transparent 30%); }
 .dgb-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .dgb-cover { perspective: 1400px; padding-top: 18px; }
