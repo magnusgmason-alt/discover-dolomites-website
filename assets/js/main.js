@@ -57,34 +57,36 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Checklist sign-up.
-  // Set data-endpoint on #signup (in index.html) to your form service URL.
-  // Until then the form does NOT collect addresses and says so honestly.
+  // Checklist sign-up: emails go to the Discover Guides Shopify store as newsletter subscribers
+  // (shared function in the discover-diving-website repo). The PDF opens for the reader either way.
   var form = document.getElementById("signup");
   var msg = document.getElementById("formMsg");
+  function offer(text) {
+    msg.textContent = text + " ";
+    var a = document.createElement("a");
+    a.href = "/assets/downloads/Dolomites-Travel-Checklist.pdf";
+    a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the checklist (PDF)";
+    msg.appendChild(a);
+  }
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var email = form.elements.email.value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    var email = form.elements.email.value.trim(), btn = form.querySelector("button");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
       msg.textContent = "Please enter a valid email address.";
       return;
     }
-    var endpoint = form.getAttribute("data-endpoint");
-    if (!endpoint) {
-      msg.textContent = "Sign-ups open soon. Please check back shortly.";
-      return;
-    }
-    msg.textContent = "Sending…";
-    fetch(endpoint, {
+    btn.disabled = true;
+    msg.textContent = "One moment…";
+    fetch(form.getAttribute("data-endpoint"), {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ email: email, source: "discoverdolomites.org" })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, source: "checklist", website: form.elements.website.value })
     }).then(function (r) {
       if (!r.ok) throw new Error("bad status");
       form.reset();
-      msg.textContent = "Thank you. Check your inbox for the checklist.";
+      offer("Thank you, you are on the list.");
     }).catch(function () {
-      msg.textContent = "Something went wrong. Please try again.";
-    });
+      offer("We could not save your email, please try again later. Your checklist is here anyway:");
+    }).then(function () { btn.disabled = false; });
   });
 })();
