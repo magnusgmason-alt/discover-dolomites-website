@@ -29,10 +29,14 @@ body:has(.dgb) { background: #03101c; }
 .dgb-price strong { font-size: clamp(2rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; color: #fff; line-height: 1; }
 .dgb-price small { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); }
 .dgb-fmt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; max-width: 560px; }
-.dgb-fmt div { padding: 14px 16px; border: 1px solid rgba(244,247,249,.25); border-radius: 10px; }
+.dgb-fmt a { padding: 14px 16px; border: 1px solid rgba(244,247,249,.25); border-radius: 10px; }
 .dgb-fmt b { display: block; font-size: .95rem; color: #fff; }
 .dgb-fmt span { display: block; font-size: .78rem; color: var(--mist); line-height: 1.35; margin-top: 3px; }
-.dgb-buy { max-width: 560px; }
+.dgb-fmt a { text-decoration: none; transition: border-color .2s; }
+.dgb-fmt a:hover { border-color: #fff; }
+.dgb-buy { max-width: 560px; display: flex; flex-wrap: wrap; gap: 10px; }
+.dgb-buy > a { flex: 1 1 200px; width: auto; height: 54px; border-radius: 10px; text-decoration: none; }
+.dgb .dgb-buy .dgb-btn { color: var(--night); }
 .dgb-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; padding: 0 24px; border-radius: 10px; font: 700 .82rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; background: #fff; border: 1px solid #fff; color: var(--night); }
 .dgb-btn:disabled { opacity: .55; cursor: default; }
 .dgb-alt { margin-top: 16px !important; font-size: .82rem; }
