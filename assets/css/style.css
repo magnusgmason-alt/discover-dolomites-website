@@ -313,3 +313,9 @@ h3 { font-size: 1.6rem; font-weight: 800; }
 @media (max-width: 699px) { .duo-grid { grid-template-columns: minmax(0, 400px); gap: 64px; } .duo-cover img { width: 220px; } }
 /* Shared cart: follow this site's menu breakpoint */
 @media (max-width: 960px) { header.site-header .dgc-mob { display: inline-flex !important; } header.site-header .dgc-desk { display: none !important; } }
+/* Region cards: mountain icon first, text to the right */
+.spots li { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: center; }
+.spots .ico { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; border-radius: 15px; opacity: 1; }
+.spots .ico svg { width: 34px; height: 34px; }
+.spots strong { align-self: end; }
+.spots li > span:last-child { align-self: start; }
