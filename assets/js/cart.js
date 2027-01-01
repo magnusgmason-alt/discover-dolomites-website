@@ -207,6 +207,17 @@
     }).catch(function () { closeAll(); window.open(href, "_blank", "noopener"); });
   }
 
+  /* add one edition straight away (book pages with their own edition choice), then open the cart */
+  function put(handle, id, btn) {
+    if (btn) btn.disabled = true;
+    product(handle).then(function (p) {
+      var v = p.variants.filter(function (x) { return x.id === id && x.available !== false; })[0];
+      if (!v) throw new Error("none");
+      add(p, v, handle); openCart(); toast("Added to your cart");
+    }).catch(function () { location.href = SHOP + "/products/" + handle + "?variant=" + id; })
+      .then(function () { if (btn) btn.disabled = false; });
+  }
+
   /* ---------- intercept shop product links ---------- */
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -220,5 +231,5 @@
 
   function init() { build(); placeMobile(); [0, 300, 900, 2000, 4000].forEach(function (t) { setTimeout(placeMobile, t); }); window.addEventListener("storage", function (e) { if (e.key === KEY) { cart = load(KEY) || []; badge(); } }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  window.DGCart = { open: openCart, add: openPicker };
+  window.DGCart = { open: openCart, add: openPicker, put: put };
 })();
