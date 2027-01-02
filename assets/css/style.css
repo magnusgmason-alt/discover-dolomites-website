@@ -319,3 +319,7 @@ h3 { font-size: 1.6rem; font-weight: 800; }
 .spots .ico svg { width: 34px; height: 34px; }
 .spots strong { align-self: end; }
 .spots li > span:last-child { align-self: start; }
+/* World Heritage section: small corner text on the photo */
+.unesco-media img { object-position: 52% 50%; }
+.unesco-tag { position: absolute; z-index: 2; top: 30px; right: 36px; margin: 0; text-align: right; font-size: .78rem; font-weight: 800; line-height: 1.12; letter-spacing: .01em; color: var(--ink); }
+@media (max-width: 760px) { .unesco-media img { object-position: 45% 50%; } .unesco-tag { top: 16px; right: 20px; font-size: .62rem; } }
